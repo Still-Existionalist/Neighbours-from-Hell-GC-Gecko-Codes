@@ -1,0 +1,5 @@
+* text=auto
+*.md text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+GFHP6V.ini -text whitespace=cr-at-eol
