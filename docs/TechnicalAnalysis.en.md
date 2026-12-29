@@ -39,6 +39,12 @@ The trigger can precede the visible animation. The exact reason early hiding blo
 - **SearchMiniGame** branches to the matched-reel path. State 1 at +0x14 still runs its finish countdown before state 2. HideMiniGame is unchanged.
 - **ExpireScript** replaces the elapsed-time increment with a NOP. In Submarine, the icebox trick normally reaches the crab_getaway callback. The patch freezes the current count and cannot undo an expiry that already occurred. Other events using the same script can also be affected.
 
+## Silent Fall (BBQ only)
+
+In `game_level_BBQ.dol`, the failure sequence queues the fall at `8016AA64` and then queues a job for `MakeNoiseCallback` at `8016AD38`. Both calls target `800F60F8`. The two Gecko conditions check the original branch instructions. Only the second call is replaced with `60000000` (NOP). This leaves the fall, object cleanup and the dog's wake-up handler intact.
+
+The standalone four-line patch passed gameplay testing. An experimental multi-level bundle failed in BBQ despite having the same opening block. The cause remains unknown. The verifier checks the standalone block against all level images and the menu.
+
 ## Level addresses
 
 Hexadecimal runtime addresses. Peeping lists reset, arm and refresh in order. Disc lists the zone branch and increment getter. A dash means no expiry patch.

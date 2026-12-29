@@ -11,6 +11,7 @@ GROUPS = [
     ("Slot_Machine_Auto-complete", "SlotAuto", 78),
     ("Freeze_Trick_Timer_Expiry", "FreezeExpiry", 18),
     ("Invisible_Woody-All26-PeepingUnlock", "InvisibleWoody", 201),
+    ("Silent_Fall_BBQ", "SilentFallBBQ", 4),
 ]
 EXPIRY = {"bollywood", "elevation", "gong", "melonbra", "submarine", "sunny"}
 
@@ -49,6 +50,10 @@ def build():
         code = (ROOT / "codes" / (stem + ".txt")).read_text("ascii").splitlines()
         require(len(code) == size and all(re.fullmatch(r"[0-9A-F]{8} [0-9A-F]{8}", s)
                                           for s in code), stem)
+        if stem == "SilentFallBBQ":
+            require(code == ["2016AA64 4BF8B695", "2016AD38 4BF8B3C1",
+                             "0416AD38 60000000", "E0000000 80008000"],
+                    "Expected the tested BBQ-only Silent Fall block")
         groups.append(list(parse(code)))
         lines.extend(["$" + title + " [ChatGPT-6.3 Astra]", *code])
         enabled.append("$" + title)
@@ -71,14 +76,15 @@ def check_images(folder, groups):
         hits = [[site for guards, sites in group if all(word(a) == v for a, v in guards)
                  for site in sites] for group in groups]
         level = path.stem.removeprefix("game_level_")
-        expected = [2, 1, int(level in EXPIRY), 3 if level == "peeping" else 1]
+        expected = [2, 1, int(level in EXPIRY), 3 if level == "peeping" else 1,
+                    int(level == "BBQ")]
         if level == "game_mainmenu":
-            expected = [0] * 4
+            expected = [0] * len(groups)
         require(list(map(len, hits)) == expected, f"Unexpected matches: {level}")
-        for mask in range(16):
+        for mask in range(1 << len(groups)):
             active = [a for i, group in enumerate(hits) if mask & (1 << i) for a in group]
             require(len(active) == len(set(active)), f"Overlap: {level} mask {mask}")
-    print("27 images x 16 switch combinations passed")
+    print(f"27 images x {1 << len(groups)} switch combinations passed")
 
 
 if __name__ == "__main__":
@@ -92,6 +98,6 @@ if __name__ == "__main__":
             dest.write(bundle)
     else:
         require(bundle == (ROOT / "GFHP6V.ini").read_bytes(), "INI differs from codes")
-    print("4 groups, 401 code lines. SHA-256:", hashlib.sha256(bundle).hexdigest())
+    print(f"{len(groups)} groups, {sum(x[2] for x in GROUPS)} code lines. SHA-256:", hashlib.sha256(bundle).hexdigest())
     if args.dol_dir:
         check_images(args.dol_dir, groups)

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added Silent Fall as a fifth independent toggle for BBQ. It skips the hideout failure noise callback while keeping the fall animation.
+- Confirmed full scores across all 26 levels with the original four toggles.
+
 ## [1.0.0] - 2026-12-29
 
 - Bundled four independent Gecko toggles for GFHP6V (PAL, revision 0).
