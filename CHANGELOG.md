@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [1.0.1] - 2026-12-29
 
 - Added Silent Fall as a fifth independent toggle for BBQ. It skips the hideout failure noise callback while keeping the fall animation.
 - Confirmed full scores across all 26 levels with the original four toggles.
