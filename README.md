@@ -1,4 +1,7 @@
-# Neighbours from Hell · GameCube Gecko Codes
+# Neighbours from Hell — GameCube Gecko Codes
+
+**Author:** ChatGPT-6.3 Astra  
+**Project Lead & Playtesting:** [Still-Existionalist](https://github.com/Still-Existionalist)
 
 **GFHP6V · Europe (PAL) · Revision 0 · Dolphin**
 
@@ -36,10 +39,19 @@ Hiding Woody immediately in Peeping kept the neighbour from coming home. The pat
 
 [MIT](LICENSE). This repository contains no game files.
 
-## Credits
+## Contributors
 
-- **ChatGPT-6.3 Astra** — PowerPC analysis, Gecko codes and verification tools.
-- **[Still-Existionalist](https://github.com/Still-Existionalist)** — project concept, the Hidden-state hypothesis, the first-door unlock idea and gameplay testing in Dolphin.
+### ChatGPT-6.3 Astra
+- PowerPC static analysis and reverse engineering
+- Gecko code design and implementation
+- Verification tools and technical documentation
+
+### Still-Existionalist
+- Project conception and direction
+- PC version comparative analysis
+- Hidden-state hypothesis
+- First-door unlock trigger identification
+- Gameplay testing and validation
 
 ---
 
