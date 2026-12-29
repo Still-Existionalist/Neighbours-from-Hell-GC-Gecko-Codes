@@ -1,6 +1,6 @@
 # Neighbours from Hell — GameCube Gecko Codes
 
-**Author:** **[ChatGPT-6.3 Astra](https://github.com/codex)**
+**Author:** **[ChatGPT-6.3 Astra](https://github.com/codex)**  
 **Project Lead & Playtesting:** [Still-Existionalist](https://github.com/Still-Existionalist)
 
 **GFHP6V · Europe (PAL) · Revision 0 · Dolphin**
