@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased · 1.0.0 candidate
+## [1.0.0] - 2026-12-29
 
 - Bundled four independent Gecko toggles for GFHP6V (PAL, revision 0).
 - Enabled Hidden on player updates in 25 levels. In Peeping, delayed activation until the neighbour queues the front-door unlock so the opening can play.
